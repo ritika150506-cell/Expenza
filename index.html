@@ -1,0 +1,495 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7f9">
+    <title>EXPENZA | Personal Finance Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><i class="symbol">E</i></div>
+            <div>
+                <h2>EXPENZA</h2>
+                <span>PERSONAL FINANCE</span>
+            </div>
+        </div>
+
+        <div class="nav-heading">WORKSPACE</div>
+        <nav class="navigation">
+            <button class="nav-link active" data-page="dashboard">
+                <span>▦</span> Dashboard
+            </button>
+            <button class="nav-link" data-page="transactions">
+                <span>▤</span> Transactions
+            </button>
+            <button class="nav-link" data-page="register">
+                <span>▣</span> Expense Register
+            </button>
+            <button class="nav-link" data-page="categories">
+                <span>◉</span> Categories
+            </button>
+        </nav>
+
+        <div class="nav-heading">INSIGHTS</div>
+        <nav class="navigation">
+            <button class="nav-link" data-page="analytics">
+                <span>⌁</span> Analytics
+            </button>
+            <button class="nav-link" data-page="reports">
+                <span>▥</span> Reports
+            </button>
+            <button class="nav-link" data-page="budgets">
+                <span>◎</span> Budgets
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-tip">
+                <div class="tip-icon">✦</div>
+                <strong>Stay on track</strong>
+                <p>Small savings today create a better tomorrow.</p>
+            </div>
+            <button class="nav-link" id="themeToggle">
+                <span id="themeIcon">☾</span> Dark mode
+            </button>
+            <div class="profile">
+                <div class="avatar">U</div>
+                <div>
+                    <strong>My Account</strong>
+                    <span>Personal Finance</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-button" id="menuToggle">☰</button>
+                <div>
+                    <div class="breadcrumb">Workspace / <span id="breadcrumb">Dashboard</span></div>
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div class="today-label" id="todayDate"></div>
+                <button class="primary-button" id="addExpenseTop">
+                    <span>＋</span> Add Expense
+                </button>
+            </div>
+        </header>
+
+        <div class="page-container">
+
+            <!-- DASHBOARD -->
+            <section class="page active" id="dashboard">
+                <div class="welcome-row">
+                    <div>
+                        <h2>Good to see you! 👋</h2>
+                        <p>Here's your financial overview at a glance.</p>
+                    </div>
+                    <select id="dashboardPeriod" class="select-control">
+                        <option value="month">This Month</option>
+                        <option value="week">Last 7 Days</option>
+                        <option value="year">This Year</option>
+                        <option value="all">All Time</option>
+                    </select>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Spending</span>
+                            <div class="stat-icon purple">₹</div>
+                        </div>
+                        <h2 id="totalSpending">₹0</h2>
+                        <p class="stat-description">For selected period</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>This Month</span>
+                            <div class="stat-icon green">↗</div>
+                        </div>
+                        <h2 id="monthlySpending">₹0</h2>
+                        <p class="stat-description">Current month expenses</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>All-Time Spending</span>
+                            <div class="stat-icon orange">◷</div>
+                        </div>
+                        <h2 id="allTimeSpending">₹0</h2>
+                        <p class="stat-description">Since you started tracking</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Records</span>
+                            <div class="stat-icon blue">▤</div>
+                        </div>
+                        <h2 id="totalRecords">0</h2>
+                        <p class="stat-description">Recorded transactions</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="panel spending-panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Spending Overview</h3>
+                                <p>Your monthly spending activity</p>
+                            </div>
+                            <span class="panel-tag">Monthly</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="monthlyChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="panel category-panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Category Distribution</h3>
+                                <p>Where your money goes</p>
+                            </div>
+                        </div>
+                        <div class="donut-container">
+                            <canvas id="categoryChart"></canvas>
+                            <div class="donut-center">
+                                <span>Total Spent</span>
+                                <strong id="categoryTotal">₹0</strong>
+                            </div>
+                        </div>
+                        <div id="categoryLegend" class="category-legend"></div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid lower-grid">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Recent Transactions</h3>
+                                <p>Your latest recorded expenses</p>
+                            </div>
+                            <button class="text-button" data-goto="transactions">View all →</button>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>TRANSACTION</th>
+                                        <th>CATEGORY</th>
+                                        <th>DATE</th>
+                                        <th>AMOUNT</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentTransactions"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="panel top-category-panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Top Category</h3>
+                                <p>Highest spending category</p>
+                            </div>
+                        </div>
+                        <div id="topCategoryContent" class="top-category-content"></div>
+                        <div class="budget-mini">
+                            <div class="budget-mini-top">
+                                <span>Monthly Budget</span>
+                                <strong id="budgetMiniAmount">₹0</strong>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" id="budgetMiniProgress"></div>
+                            </div>
+                            <p id="budgetMiniText">Set a budget to get started.</p>
+                            <button class="text-button" data-goto="budgets">Manage budget →</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TRANSACTIONS -->
+            <section class="page" id="transactions">
+                <div class="section-intro">
+                    <div>
+                        <h2>All Transactions</h2>
+                        <p>View, search and manage all your expenses.</p>
+                    </div>
+                    <button class="primary-button" id="addExpenseTransactions">＋ Add Expense</button>
+                </div>
+
+                <div class="panel">
+                    <div class="filter-bar">
+                        <input type="search" id="transactionSearch" placeholder="⌕ Search expenses...">
+                        <select id="transactionCategory" class="select-control">
+                            <option value="all">All Categories</option>
+                        </select>
+                        <select id="transactionSort" class="select-control">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="highest">Highest Amount</option>
+                            <option value="lowest">Lowest Amount</option>
+                        </select>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>TRANSACTION</th>
+                                    <th>CATEGORY</th>
+                                    <th>DATE</th>
+                                    <th>PAYMENT</th>
+                                    <th>AMOUNT</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionsTable"></tbody>
+                        </table>
+                    </div>
+                    <div class="table-footer" id="transactionCount"></div>
+                </div>
+            </section>
+
+            <!-- EXPENSE REGISTER -->
+            <section class="page" id="register">
+                <div class="section-intro">
+                    <div>
+                        <h2>Expense Register</h2>
+                        <p>Your complete record of financial activity.</p>
+                    </div>
+                    <button class="secondary-button" id="exportRegister">↓ Export CSV</button>
+                </div>
+                <div class="stats-grid register-stats">
+                    <div class="stat-card">
+                        <span>Total Entries</span>
+                        <h2 id="registerCount">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>Total Recorded Amount</span>
+                        <h2 id="registerTotal">₹0</h2>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Expense Ledger</h3>
+                            <p>Chronological record of your spending</p>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>DATE</th>
+                                    <th>DESCRIPTION</th>
+                                    <th>CATEGORY</th>
+                                    <th>PAYMENT</th>
+                                    <th>AMOUNT</th>
+                                </tr>
+                            </thead>
+                            <tbody id="registerTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CATEGORIES -->
+            <section class="page" id="categories">
+                <div class="section-intro">
+                    <div>
+                        <h2>Expense Categories</h2>
+                        <p>Understand how your spending is distributed.</p>
+                    </div>
+                </div>
+                <div id="categoryCards" class="category-cards"></div>
+            </section>
+
+            <!-- ANALYTICS -->
+            <section class="page" id="analytics">
+                <div class="section-intro">
+                    <div>
+                        <h2>Financial Analytics</h2>
+                        <p>Discover trends and patterns in your spending.</p>
+                    </div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>Average Expense</span>
+                        <h2 id="averageExpense">₹0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>Largest Expense</span>
+                        <h2 id="largestExpense">₹0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>Daily Average</span>
+                        <h2 id="dailyAverage">₹0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>Active Categories</span>
+                        <h2 id="activeCategories">0</h2>
+                    </div>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Spending Trends</h3>
+                                <p>Last 6 months</p>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Category Breakdown</h3>
+                                <p>Expense contribution</p>
+                            </div>
+                        </div>
+                        <div id="analyticsBreakdown" class="analytics-breakdown"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REPORTS -->
+            <section class="page" id="reports">
+                <div class="section-intro">
+                    <div>
+                        <h2>Reports & Statements</h2>
+                        <p>Your spending summaries, ready to download.</p>
+                    </div>
+                    <button class="primary-button" id="exportReport">↓ Download CSV</button>
+                </div>
+                <div class="panel report-panel">
+                    <h3>Expense Summary Report</h3>
+                    <p>Generate a summary for the selected period.</p>
+                    <div class="report-filters">
+                        <div>
+                            <label for="reportPeriod">Report Period</label>
+                            <select id="reportPeriod" class="select-control">
+                                <option value="month">This Month</option>
+                                <option value="lastMonth">Last Month</option>
+                                <option value="year">This Year</option>
+                                <option value="all">All Time</option>
+                            </select>
+                        </div>
+                        <button class="primary-button" id="generateReport">Generate Report</button>
+                    </div>
+                    <div id="reportOutput" class="report-output"></div>
+                </div>
+            </section>
+
+            <!-- BUDGETS -->
+            <section class="page" id="budgets">
+                <div class="section-intro">
+                    <div>
+                        <h2>Budget Management</h2>
+                        <p>Set limits and stay in control of your spending.</p>
+                    </div>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="panel">
+                        <h3>Monthly Budget</h3>
+                        <p>Choose how much you want to spend each month.</p>
+                        <form id="budgetForm" class="budget-form">
+                            <label for="budgetInput">Monthly spending limit (₹)</label>
+                            <input type="number" id="budgetInput" min="1" step="0.01" placeholder="Enter budget amount" required>
+                            <button class="primary-button" type="submit">Save Budget</button>
+                        </form>
+                    </div>
+                    <div class="panel">
+                        <h3>Budget Overview</h3>
+                        <p>Your current month's progress.</p>
+                        <div id="budgetOverview" class="budget-overview"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+        <footer class="footer">EXPENZA © 2026 · Take control of your finances.</footer>
+    </main>
+</div>
+
+<!-- ADD / EDIT EXPENSE MODAL -->
+<div class="modal-overlay" id="expenseModal">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <h2 id="modalTitle">Add New Expense</h2>
+                <p>Enter the details of your transaction.</p>
+            </div>
+            <button class="close-button" id="closeModal">×</button>
+        </div>
+        <form id="expenseForm">
+            <input type="hidden" id="expenseId">
+
+            <div class="form-group">
+                <label for="expenseAmount">Amount (₹) *</label>
+                <input type="number" id="expenseAmount" min="0.01" step="0.01" placeholder="0.00" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="expenseDate">Date *</label>
+                    <input type="date" id="expenseDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="expenseCategory">Category *</label>
+                    <select id="expenseCategory" required></select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="expensePayment">Payment Method</label>
+                    <select id="expensePayment">
+                        <option>UPI</option>
+                        <option>Cash</option>
+                        <option>Debit Card</option>
+                        <option>Credit Card</option>
+                        <option>Net Banking</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="expenseMerchant">Merchant (Optional)</label>
+                    <input type="text" id="expenseMerchant" placeholder="e.g. Amazon">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="expenseNote">Note / Description *</label>
+                <textarea id="expenseNote" rows="3" placeholder="What was this expense for?" required></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-button" id="cancelExpense">Cancel</button>
+                <button type="submit" class="primary-button" id="saveExpense">Save Expense</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
